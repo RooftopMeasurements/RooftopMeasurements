@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aerial Roof Measurements - Quick and Accurate 3D Reports</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configure Tailwind theme, using Inter font -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-blue': '#1e40af',
+                        'secondary-teal': '#14b8a6',
+                        'neutral-light': '#f9fafb',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Phosphor Icons for modern visuals -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    
+    <!-- Leaflet CSS for Map Display (MUST BE IN HEAD) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha2d-4zM245hF/K44A/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A22/Qf1/4P1z/A
